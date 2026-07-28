@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>100M — The Community Behind the Next 100 Million</title>
+<meta name="description" content="100M is a community-driven memecoin celebrating blockchain culture, builders, and internet communities. Zero tax, locked liquidity, 100% community owned.">
+<meta name="theme-color" content="#050505">
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Sora:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ============ LOADING SCREEN ============ -->
+<div id="loader">
+  <div class="loader-inner">
+    <div class="loader-mark">100M</div>
+    <div class="loader-bar"><span id="loaderProgress"></span></div>
+  </div>
+</div>
+
+<!-- ============ CURSOR GLOW / FOLLOWER ============ -->
+<div class="cursor-glow" id="cursorGlow"></div>
+<div class="cursor-dot" id="cursorDot"></div>
+
+<!-- ============ BACKGROUND LAYERS ============ -->
+<div class="bg-fixed" aria-hidden="true">
+  <canvas id="particles"></canvas>
+  <div class="bg-grid"></div>
+  <div class="bg-mesh"></div>
+  <div class="blur-orb orb-a"></div>
+  <div class="blur-orb orb-b"></div>
+  <div class="blur-orb orb-c"></div>
+  <div class="bg-stars" id="stars"></div>
+</div>
+
+<!-- ============ NAV ============ -->
+<header class="nav" id="nav">
+  <div class="nav-inner">
+    <a href="#hero" class="nav-logo">100<span>M</span></a>
+    <nav class="nav-links">
+      <a href="#about">About</a>
+      <a href="#tokenomics">Tokenomics</a>
+      <a href="#roadmap">Roadmap</a>
+      <a href="#community">Community</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a href="#buy" class="btn btn-nav">
+      <span>Buy $100M</span>
+    </a>
+    <button class="nav-burger" id="navBurger" aria-label="Open menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <div class="nav-mobile" id="navMobile">
+    <a href="#about">About</a>
+    <a href="#tokenomics">Tokenomics</a>
+    <a href="#roadmap">Roadmap</a>
+    <a href="#community">Community</a>
+    <a href="#faq">FAQ</a>
+    <a href="#buy" class="btn btn-primary">Buy $100M</a>
+  </div>
+</header>
+
+<main>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="hero">
+  <div class="hero-inner">
+    <div class="hero-copy" data-reveal>
+      <div class="eyebrow"><span class="eyebrow-dot"></span>Live on-chain now</div>
+      <h1 class="hero-title">
+        <span class="hero-title-glow">100M</span>
+      </h1>
+      <p class="hero-sub">The Community Behind the Next 100 Million.</p>
+      <p class="hero-desc">A community-driven memecoin celebrating blockchain culture, builders, and internet communities. No team allocation. No promises but the ones we build together.</p>
+      <div class="hero-actions">
+        <a href="#buy" class="btn btn-primary">
+          <span>Buy Now</span>
+        </a>
+        <a href="#community" class="btn btn-glass">
+          <span>Join Telegram</span>
+        </a>
+        <a href="#chart" class="btn btn-ghost">
+          <span>View Chart</span>
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 11L11 3M11 3H4M11 3V10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat"><span class="hero-stat-num" data-count="100000000">0</span><span class="hero-stat-label">Total supply</span></div>
+        <div class="hero-stat-sep"></div>
+        <div class="hero-stat"><span class="hero-stat-num" data-count="0" data-suffix="%">0</span><span class="hero-stat-label">Buy / sell tax</span></div>
+        <div class="hero-stat-sep"></div>
+        <div class="hero-stat"><span class="hero-stat-num" data-count="100" data-suffix="%">0</span><span class="hero-stat-label">Community owned</span></div>
+      </div>
+    </div>
+
+    <div class="hero-coin-wrap" data-reveal>
+      <div class="coin-canvas-frame">
+        <canvas id="coinCanvas"></canvas>
+      </div>
+      <div class="coin-glow"></div>
+      <div class="coin-ring"></div>
+    </div>
+  </div>
+
+  <div class="scroll-cue">
+    <span>Scroll</span>
+    <div class="scroll-cue-line"><i></i></div>
+  </div>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section class="about" id="about">
+  <div class="section-inner">
+    <div class="section-head" data-reveal>
+      <div class="eyebrow eyebrow-line">About the project</div>
+      <h2 class="section-title">Built by the crowd, <br><span class="text-neon">owned by the crowd.</span></h2>
+    </div>
+
+    <div class="about-grid">
+      <div class="about-lead" data-reveal>
+        <p>100M didn't start with a whitepaper. It started with a number that felt impossible and a community that decided to chase it anyway. No VC allocation, no insider unlock schedule, no roadmap written by a marketing team — just liquidity, a chart, and everyone holding at the same starting line.</p>
+        <p>It's an experiment in what internet culture can build when incentives are aligned from block zero: a token where the only utility is the people who show up for it.</p>
+      </div>
+
+      <div class="about-cards">
+        <div class="glass-card about-card" data-reveal data-float>
+          <div class="about-card-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 2L2 7l10 5 10-5-10-5z" stroke="#B6FF00" stroke-width="1.5" stroke-linejoin="round"/><path d="M2 17l10 5 10-5M2 12l10 5 10-5" stroke="#B6FF00" stroke-width="1.5" stroke-linejoin="round"/></svg>
+          </div>
+          <h3>Fair launch</h3>
+          <p>Zero pre-sale, zero team wallet. Every holder entered through the same open market.</p>
+        </div>
+        <div class="glass-card about-card" data-reveal data-float>
+          <div class="about-card-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="3" y="11" width="18" height="10" rx="2" stroke="#B6FF00" stroke-width="1.5"/><path d="M7 11V7a5 5 0 0110 0v4" stroke="#B6FF00" stroke-width="1.5"/></svg>
+          </div>
+          <h3>Locked liquidity</h3>
+          <p>LP is locked and verifiable on-chain, so the floor can't be pulled from under holders.</p>
+        </div>
+        <div class="glass-card about-card" data-reveal data-float>
+          <div class="about-card-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#B6FF00" stroke-width="1.5"/><path d="M12 7v5l3 3" stroke="#B6FF00" stroke-width="1.5" stroke-linecap="round"/></svg>
+          </div>
+          <h3>0% tax, always</h3>
+          <p>No hidden buy/sell fees, no dev tax toggle. What you trade is what you keep.</p>
+        </div>
+        <div class="glass-card about-card" data-reveal data-float>
+          <div class="about-card-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M17 20h5v-2a4 4 0 00-3-3.87M9 20H4v-2a4 4 0 013-3.87m5-2.13a4 4 0 100-8 4 4 0 000 8zm7-2a3 3 0 10-4-4" stroke="#B6FF00" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <h3>100% community</h3>
+          <p>Every future decision — listings, partnerships, memes — is driven by holders, not a boardroom.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TOKENOMICS ============ -->
+<section class="tokenomics" id="tokenomics">
+  <div class="section-inner">
+    <div class="section-head" data-reveal>
+      <div class="eyebrow eyebrow-line">Tokenomics</div>
+      <h2 class="section-title">Simple by design.<br><span class="text-neon">Nothing to hide.</span></h2>
+    </div>
+
+    <div class="stat-grid">
+      <div class="glass-card stat-card" data-reveal data-float>
+        <div class="stat-card-label">Total supply</div>
+        <div class="stat-card-value"><span data-count="100000000" data-format="compact">0</span></div>
+        <div class="stat-card-foot">Fixed forever — no minting function</div>
+      </div>
+      <div class="glass-card stat-card" data-reveal data-float>
+        <div class="stat-card-label">Buy / sell tax</div>
+        <div class="stat-card-value"><span data-count="0" data-suffix="%">0</span></div>
+        <div class="stat-card-foot">No hidden fees, ever</div>
+      </div>
+      <div class="glass-card stat-card" data-reveal data-float>
+        <div class="stat-card-label">Network</div>
+        <div class="stat-card-value stat-card-text">Solana</div>
+        <div class="stat-card-foot">Fast, low-fee settlement</div>
+      </div>
+      <div class="glass-card stat-card" data-reveal data-float>
+        <div class="stat-card-label">Liquidity</div>
+        <div class="stat-card-value stat-card-text">Locked</div>
+        <div class="stat-card-foot">Verifiable on-chain lock</div>
+      </div>
+      <div class="glass-card stat-card" data-reveal data-float>
+        <div class="stat-card-label">Community allocation</div>
+        <div class="stat-card-value"><span data-count="100" data-suffix="%">0</span></div>
+        <div class="stat-card-foot">No team or advisor wallets</div>
+      </div>
+      <div class="glass-card stat-card" data-reveal data-float>
+        <div class="stat-card-label">Contract</div>
+        <div class="stat-card-value stat-card-text stat-card-mono">Verified</div>
+        <div class="stat-card-foot">Audited &amp; renounced</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ROADMAP ============ -->
+<section class="roadmap" id="roadmap">
+  <div class="section-inner">
+    <div class="section-head" data-reveal>
+      <div class="eyebrow eyebrow-line">Roadmap</div>
+      <h2 class="section-title">Every phase gets us<br><span class="text-neon">closer to 100 million.</span></h2>
+    </div>
+
+    <div class="timeline">
+      <div class="timeline-line"><span class="timeline-line-fill" id="timelineFill"></span></div>
+
+      <div class="timeline-item" data-reveal>
+        <div class="timeline-dot"></div>
+        <div class="glass-card timeline-card" data-float>
+          <span class="timeline-phase">Phase 1</span>
+          <h3>Launch</h3>
+          <p>Fair-launch mint, liquidity lock, contract verification and the first wave of holders.</p>
+        </div>
+      </div>
+
+      <div class="timeline-item" data-reveal>
+        <div class="timeline-dot"></div>
+        <div class="glass-card timeline-card" data-float>
+          <span class="timeline-phase">Phase 2</span>
+          <h3>Community growth</h3>
+          <p>Meme drops, ambassador program, community-run events and cross-community collabs.</p>
+        </div>
+      </div>
+
+      <div class="timeline-item" data-reveal>
+        <div class="timeline-dot"></div>
+        <div class="glass-card timeline-card" data-float>
+          <span class="timeline-phase">Phase 3</span>
+          <h3>Listings</h3>
+          <p>Tier-2 CEX outreach, aggregator listings, expanded liquidity across venues.</p>
+        </div>
+      </div>
+
+      <div class="timeline-item" data-reveal>
+        <div class="timeline-dot"></div>
+        <div class="glass-card timeline-card" data-float>
+          <span class="timeline-phase">Phase 4</span>
+          <h3>100M holders</h3>
+          <p>The long game — a genuinely global holder base and a self-sustaining culture.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ COMMUNITY ============ -->
+<section class="community" id="community">
+  <div class="section-inner">
+    <div class="section-head" data-reveal>
+      <div class="eyebrow eyebrow-line">Community</div>
+      <h2 class="section-title">Find your <span class="text-neon">100M.</span></h2>
+    </div>
+
+    <div class="social-grid">
+      <a href="#" class="glass-card social-card" data-reveal data-float>
+        <div class="social-icon">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M21.5 3.5L2.5 11l6 2.3M21.5 3.5L18 20.5l-9.5-7.2M21.5 3.5L8.5 13.3" stroke="#B6FF00" stroke-width="1.5" stroke-linejoin="round"/></svg>
+        </div>
+        <h3>Telegram</h3>
+        <p>Real-time chat with the core community</p>
+        <span class="social-arrow">→</span>
+      </a>
+      <a href="https://t.me/Robinhood100m" class="glass-card social-card" data-reveal data-float>
+        <div class="social-icon">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M4 4l16 16M20 4L4 20M4 4h5l11 16h-5L4 4z" stroke="#B6FF00" stroke-width="1.5" stroke-linejoin="round"/></svg>
+        </div>
+        <h3>X (Twitter)</h3>
+        <p>Announcements, memes, and updates</p>
+        <span class="social-arrow">→</span>
+      </a>
+      <a href="#" class="glass-card social-card" data-reveal data-float>
+        <div class="social-icon">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#B6FF00" stroke-width="1.5"/><path d="M12 3a14 14 0 000 18M12 3a14 14 0 010 18M3 12h18" stroke="#B6FF00" stroke-width="1.5"/></svg>
+        </div>
+        <h3>DEX</h3>
+        <p>Trade $100M with full transparency</p>
+        <span class="social-arrow">→</span>
+      </a>
+      <a href="#" class="glass-card social-card" data-reveal data-float>
+        <div class="social-icon">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="14" rx="4" stroke="#B6FF00" stroke-width="1.5"/><circle cx="9" cy="12" r="1.2" fill="#B6FF00"/><circle cx="15" cy="12" r="1.2" fill="#B6FF00"/></svg>
+        </div>
+        <h3>Discord</h3>
+        <p>Voice channels, alpha, and giveaways</p>
+        <span class="social-arrow">→</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="faq" id="faq">
+  <div class="section-inner section-inner-narrow">
+    <div class="section-head" data-reveal>
+      <div class="eyebrow eyebrow-line">FAQ</div>
+      <h2 class="section-title">Questions, <span class="text-neon">answered.</span></h2>
+    </div>
+
+    <div class="accordion" data-reveal>
+      <div class="accordion-item">
+        <button class="accordion-trigger">
+          <span>What is 100M?</span>
+          <span class="accordion-icon"></span>
+        </button>
+        <div class="accordion-panel">
+          <p>100M is a community-driven memecoin with a fixed 100,000,000 token supply, zero transaction tax, and locked liquidity. It's built and steered entirely by its holders.</p>
+        </div>
+      </div>
+      <div class="accordion-item">
+        <button class="accordion-trigger">
+          <span>Is there a team allocation?</span>
+          <span class="accordion-icon"></span>
+        </button>
+        <div class="accordion-panel">
+          <p>No. There is no team, advisor, or presale wallet. 100% of supply entered circulation through the same fair launch that every holder used.</p>
+        </div>
+      </div>
+      <div class="accordion-item">
+        <button class="accordion-trigger">
+          <span>Is the contract safe?</span>
+          <span class="accordion-icon"></span>
+        </button>
+        <div class="accordion-panel">
+          <p>The contract is verified on-chain and liquidity is locked. As always in crypto, do your own research before trading any asset.</p>
+        </div>
+      </div>
+      <div class="accordion-item">
+        <button class="accordion-trigger">
+          <span>Where can I buy $100M?</span>
+          <span class="accordion-icon"></span>
+        </button>
+        <div class="accordion-panel">
+          <p>$100M trades on major decentralized exchanges. Use the "Buy Now" button above to connect a wallet and swap directly.</p>
+        </div>
+      </div>
+      <div class="accordion-item">
+        <button class="accordion-trigger">
+          <span>Is 100M affiliated with any bank or brokerage?</span>
+          <span class="accordion-icon"></span>
+        </button>
+        <div class="accordion-panel">
+          <p>No. 100M is an independent, community-run project. It is not affiliated with, endorsed by, or connected to any financial institution or brokerage.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer">
+  <div class="section-inner">
+    <div class="footer-top">
+      <a href="#hero" class="nav-logo">100<span>M</span></a>
+      <div class="footer-links">
+        <a href="#about">About</a>
+        <a href="#tokenomics">Tokenomics</a>
+        <a href="#roadmap">Roadmap</a>
+        <a href="#community">Community</a>
+        <a href="#faq">FAQ</a>
+      </div>
+    </div>
+    <div class="footer-rule"></div>
+    <p class="footer-disclaimer">100M is an independent community memecoin and is not affiliated with or endorsed by Robinhood Markets or Robinhood Crypto. Cryptocurrency involves risk; nothing on this site is financial advice. Always do your own research before trading digital assets.</p>
+    <p class="footer-copy">© <span id="year"></span> 100M. Built by the community, for the community.</p>
+  </div>
+</footer>
+
+<!-- ============ SCRIPTS ============ -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/lenis/1.1.13/lenis.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
